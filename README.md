@@ -20,11 +20,17 @@
   <img src="assets/freefall-hook-talk-small.gif" alt="Freefall in motion: you say what you want, and the Freefall companion flies to the right spot on screen and does it." width="420">
 </p>
 
-Freefall is a voice and screen agent for Mac, Windows and Linux (Windows and Linux in preview) that works with any model: OpenAI, Anthropic, Google Gemini, OpenRouter or a model running on your own machine. It streams your screen and your voice, starts acting while you are still talking, and hands quick judgments to a fast decision model so the big model only plans.
+Freefall is an open-source computer-use agent. Its native Mac app supports voice and screen; experimental command-line clients bring text-driven screen tasks to Windows and Linux. It works with hosted and local models, including OpenAI, Anthropic, Google Gemini and OpenRouter.
 
 ## Install
 
-Version 0.3.0 (17 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/walidboulanouar/freefall/releases/latest).
+Version 0.3.0 (17 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux command-line clients are in preview; the Windows MSI is not signed yet. Installers are on the [releases page](https://github.com/walidboulanouar/freefall/releases/latest).
+
+### Windows preview
+
+[Download Freefall for Windows (MSI)](https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-windows-x64.msi)
+
+The MSI installs a command-line preview, not the macOS menu-bar app. Its Start-menu launcher asks for text tasks and runs them in Dry-run: it plans and displays actions without clicking or typing. To try app-scoped Background mode, use `freefall-windows --mode background --private APP --text "your task"`; Drive mode is refused until a consent UI exists. See the [Windows guide](clients/windows/README.md) for the CLI, build, test and safety details.
 
 <p>
   <a href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg"><img src="https://img.shields.io/badge/Download-Freefall%20for%20macOS-black?style=for-the-badge&logo=apple" alt="Download Freefall for macOS (DMG)"></a>
