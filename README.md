@@ -28,9 +28,13 @@ Version 0.3.0 (17 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or l
 
 ### Windows preview
 
-[Download Freefall for Windows (MSI)](https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-windows-x64.msi)
+[Download the upstream Windows x64 preview (MSI)](https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-windows-x64.msi) · [Run this fork's offline demo from source](clients/windows/README.md#offline-demo-from-source)
 
-The MSI installs a command-line preview, not the macOS menu-bar app. Its Start-menu launcher asks for text tasks and runs them in Dry-run: it plans and displays actions without clicking or typing. To try app-scoped Background mode, use `freefall-windows --mode background --private APP --text "your task"`; Drive mode is refused until a consent UI exists. See the [Windows guide](clients/windows/README.md) for the CLI, build, test and safety details.
+The MSI installs a command-line preview. The Start menu launcher takes typed requests in Dry-run: it plans without clicking or typing, but can share your real screen with your chosen model. To try the client with a simulated screen and no API key, [build the demo](clients/windows/README.md#offline-demo-from-source) and double-click `Freefall-Demo.cmd` in the checkout.
+
+For real actions, configure a model and open the target app first. In a new terminal, use `freefall-windows --mode background --private APP --text "your task"`, replacing `APP` with the executable name, such as `notepad`. Drive mode is unavailable. See the [Windows guide](clients/windows/README.md) for details.
+
+### macOS
 
 <p>
   <a href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg"><img src="https://img.shields.io/badge/Download-Freefall%20for%20macOS-black?style=for-the-badge&logo=apple" alt="Download Freefall for macOS (DMG)"></a>

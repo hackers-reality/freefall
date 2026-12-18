@@ -43,6 +43,27 @@ session:
 $env:CARGO_TARGET_DIR = "C:\ft"
 ```
 
+## Offline demo from source
+
+From the repository root in PowerShell, with Python 3.13 and Rust installed
+(for MSVC, install Visual Studio Build Tools with **Desktop development with C++**):
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+cargo build --locked --release --manifest-path clients\Cargo.toml -p freefall-windows --bin freefall-windows
+.\Freefall-Demo.cmd
+```
+
+After that first build, double-click `Freefall-Demo.cmd` in the repository root.
+The launcher expects `clients\target\release\freefall-windows.exe` (Cargo's
+default output location). It starts a temporary local brain on a free loopback
+port. The scripted model plans a click and typing `hello from Freefall` on a
+simulated desktop. Look for `brain verified`, `ok=true` and `Demo complete`.
+No API key, MSI, microphone or real screen is needed. The demo stops its brain
+when the client exits. The MSI's Start menu launcher is separate and uses real
+screen capture for tasks.
+
 ## What each part does
 
 | Part | Windows API | Decisions (tested on any OS) |
