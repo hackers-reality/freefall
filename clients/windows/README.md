@@ -43,6 +43,53 @@ session:
 $env:CARGO_TARGET_DIR = "C:\ft"
 ```
 
+## Freefall Desktop
+
+This fork's optional Windows front end uses the Python runtime and Rust
+client installed by the [0.3.0 x64 MSI](https://github.com/walidboulanouar/freefall/releases/download/v0.3.0/Freefall-windows-x64.msi)
+in `C:\Program Files\Freefall`. It builds with the .NET Framework compiler
+included with Windows. From the repository root in Windows PowerShell:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\clients\windows\desktop\build.ps1 -SmokeTest -Install -DesktopShortcut
+```
+
+`-SmokeTest` exercises the WPF interface and simulated commands without a
+microphone, real screen or model account. `-Install` copies the app into
+`%LOCALAPPDATA%\Programs\Freefall Desktop` and adds **Freefall Desktop** to
+Start. `-DesktopShortcut` adds a desktop shortcut too. The MSI's original
+**Freefall** entry opens the command line.
+
+### First run
+
+1. Select **Show demo**. The plan runs against a simulated desktop, offline.
+   For your own preview, try `scroll down`, `type hello` or `press tab`.
+2. For a real scroll, open a long document in Notepad, maximize it and return
+   to Freefall Desktop. Choose **One open app**, `notepad` and **Background**.
+   Select **Scroll down**, then **Run in app**. Review the app and recipient
+   before allowing the request. The scroll point is the center of the display.
+3. **Preview** on a real app reads the selected app but posts no input.
+   Freefall uses the topmost matching process and can see its other windows.
+   **Stop** ends a run; pressing Esc twice also stops the Windows client.
+   The client declines steps requiring additional confirmation. Drive is unavailable.
+
+### Voice, tray and models
+
+- Hold the microphone or **F8** in Freefall, then release to edit the transcript.
+  Dictation uses an installed Windows speech recognizer. The transcript is a
+  draft; submit it yourself. The settings button in the header lets you enable
+  global F8 for this session, including when the window is in the tray.
+- **Float** shows the small companion. Click its icon to return. **Hide to tray**
+  keeps the app running; **Ctrl+Alt+Space** brings it back if the shortcut is
+  available. Closing the main window exits.
+- For open-ended tasks, click **Offline commands** and select a vision model.
+  Use a running Ollama or LM Studio server, or enter a hosted provider's model
+  ID and API key. Switching providers or exiting clears the key. Hosted models
+  can receive the selected app's images, text and your request, even in Preview.
+
+To update, exit Freefall Desktop and repeat the build command. To remove just
+the desktop front end, exit it and delete its installation folder and shortcuts.
+
 ## Offline demo from source
 
 From the repository root in PowerShell, with Python 3.13 and Rust installed

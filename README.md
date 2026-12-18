@@ -20,13 +20,23 @@
   <img src="assets/freefall-hook-talk-small.gif" alt="Freefall in motion: you say what you want, and the Freefall companion flies to the right spot on screen and does it." width="420">
 </p>
 
-Freefall is an open-source computer-use agent. Its native Mac app supports voice and screen; experimental command-line clients bring text-driven screen tasks to Windows and Linux. It works with hosted and local models, including OpenAI, Anthropic, Google Gemini and OpenRouter.
+Freefall is an open-source computer-use agent. Its native Mac app supports voice and screen; experimental command-line clients bring text-driven screen tasks to Windows and Linux. This fork adds **Freefall Desktop** for Windows, with an editable voice or text request, a floating companion and app-scoped actions. Freefall works with hosted and local models, including OpenAI, Anthropic, Google Gemini and OpenRouter.
 
 ## Install
 
 Version 0.3.0 (17 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux command-line clients are in preview; the Windows MSI is not signed yet. Installers are on the [releases page](https://github.com/walidboulanouar/freefall/releases/latest).
 
 ### Windows preview
+
+**Want the desktop app?** Install the [Freefall 0.3.0 x64 MSI](https://github.com/walidboulanouar/freefall/releases/download/v0.3.0/Freefall-windows-x64.msi) first. Then, in Windows PowerShell at the root of this fork, run:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\clients\windows\desktop\build.ps1 -SmokeTest -Install -DesktopShortcut
+```
+
+Open **Freefall Desktop** from Start or your desktop. Select **Show demo** for an offline preview on a simulated screen. To try a real action in one app, see the [desktop guide](clients/windows/README.md#freefall-desktop).
+
+**Command-line options**
 
 [Download the upstream Windows x64 preview (MSI)](https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-windows-x64.msi) · [Run this fork's offline demo from source](clients/windows/README.md#offline-demo-from-source)
 
